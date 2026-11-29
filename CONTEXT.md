@@ -167,6 +167,56 @@ To add a reproducible command available system-wide (like `hypr-dispatch` or `wo
 
 Do NOT place scripts in `~/.local/bin/` for anything that should be reproducible. That directory is for legacy or temporary one-offs only.
 
+## ntfy notification relays — two modules, deliberately not one
+
+`modules/ntfy-sauron-gpu-relay.nix` and `modules/ntfy-jellyfin-relay.nix` look
+like duplication and are not. **Do not merge them into one parameterised
+module.** They differ in the thing that decides where a message may go:
+
+| | sauron GPU relay | jellyfin relay |
+|---|---|---|
+| Server | **public `ntfy.sh`** | **self-hosted** `notify.home` (`/opt/ntfy` on sweetpea) |
+| Auth | none — the topic name is the only secret | read-only access token, server is `auth-default-access: deny-all` |
+| Payload | "the GPU did not come up in CUDA mode" — no personal content | who watched what and when, for everyone in the house |
+| Urgency | `notify-send -u critical` — an alarm, does not auto-dismiss | `-u normal` — information |
+
+A single module would have to take the server as a parameter, and the next
+topic added would get whichever default the author happened to type. Keeping
+them apart makes "is this payload fit for a third-party server?" a decision
+someone has to make per topic rather than inherit. Added 2026-11-29 — see
+`Raymer/memory/2026-11-29 ntfy-replaces-pushbullet and jellyfin-auth.md` and
+`/opt/ntfy/README.md`.
+
+**Both need `pkgs.bash` in `runtimeInputs`.** `ntfy subscribe <topic>
+'<command>'` runs the command with `sh -c`, and `writeShellApplication`
+restricts PATH to exactly its `runtimeInputs`; without a shell every delivery
+fails with `Command failed: exec: "sh": executable file not found in $PATH`.
+The message arrives and the notification silently never appears. The sauron
+relay carried that bug unnoticed from the day it was written, because its topic
+had only ever logged connection failures — the first real alert would have
+vanished. Any future `writeShellApplication` that hands a command to another
+program to execute needs the same treatment.
+
+## A newly added systemd *user* unit does not start itself
+
+`nixos-rebuild switch` reloads the user daemon but does not start user units
+that were just enabled — they sit at `enabled` / `inactive (dead)` until the
+next login. Run `systemctl --user start <unit>` once after adding one, or the
+service looks broken when it is merely not started.
+
+Related: `LoadCredential` in a *user* service cannot read root-owned `0700`
+paths, because the service runs as the user. Put a user-scoped secret in a 0600
+file under `$HOME` instead of `/var/lib`.
+
+## Flakes only see git-tracked files
+
+A new `modules/<name>.nix` that has not been `git add`-ed fails the build with
+
+    error: path '/nix/store/<hash>-source/modules/<name>.nix' does not exist
+
+which does not hint at the cause. `git add -N <file>` (intent-to-add) is enough
+to make it visible to the flake without committing.
+
 ## Forgejo git server
 
 Forgejo at `https://git.aaronjanovitch.com` is a web UI mirror of the bare repos on sweetpea

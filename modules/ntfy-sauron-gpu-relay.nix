@@ -12,7 +12,13 @@ let
 
   ntfy-sauron-gpu-relay = pkgs.writeShellApplication {
     name = "ntfy-sauron-gpu-relay";
-    runtimeInputs = [ pkgs.ntfy-sh pkgs.libnotify ];
+    # bash is required, not optional: writeShellApplication restricts PATH to
+    # exactly these inputs, and `ntfy subscribe <topic> '<command>'` runs the
+    # command with `sh -c`. Without a shell on PATH every delivery fails with
+    #   WARN ... Command failed: exec: "sh": executable file not found in $PATH
+    # -- the message arrives and the notification silently never appears.
+    # Found 2026-11-29 on the first real delivery through the jellyfin relay.
+    runtimeInputs = [ pkgs.ntfy-sh pkgs.libnotify pkgs.bash ];
     excludeShellChecks = [ "SC2016" ];
     text = ''
       exec ntfy subscribe ${sauronGpuAlertTopic} \
