@@ -13,7 +13,7 @@
     ../../modules/hypr-dispatch.nix
     ../../modules/wol-sauron.nix
     ../../modules/ntfy-sauron-gpu-relay.nix
-    ../../modules/ntfy-jellyfin-relay.nix
+    ../../modules/ntfy-home-relays.nix
     ../../modules/hypr-idle-lock.nix
     ../../modules/hypr-session-autosave.nix
     ../../modules/tmux-resurrect-repair.nix
