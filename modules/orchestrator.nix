@@ -92,7 +92,10 @@ in {
     #     | sudo tee /var/lib/voice-assistant/ntfy-workflow-credential >/dev/null
     # The `workflow-shim` ntfy user is write-only on the `workflows` topic, so
     # an empty placeholder costs only the notifications — every run still works.
-    for secret in nextcloud-dj-app-password nextcloud-aj-app-password nextcloud-mj-app-password seerr-api-key lidarr-api-key bindery-api-key vizio-kodi-password firestick-kodi-password jellyfin-credential ntfy-workflow-credential; do
+    # ntfy-orchestrator-credential is the same shape for the orchestrator's own
+    # `assistant` topic (pass: homelab/ntfy/orchestrator), which is how a
+    # backgrounded homelab answer gets to a phone.
+    for secret in nextcloud-dj-app-password nextcloud-aj-app-password nextcloud-mj-app-password seerr-api-key lidarr-api-key bindery-api-key vizio-kodi-password firestick-kodi-password jellyfin-credential ntfy-workflow-credential ntfy-orchestrator-credential; do
       path="$credential_dir/$secret"
       if [ ! -e "$path" ]; then
         (umask 077; : > "$path")
@@ -115,6 +118,11 @@ in {
       LoadCredential = [
         "ha-orchestrator-token:/var/lib/voice-assistant/ha-orchestrator-token"
         "openwebui-identity-secret:/var/lib/voice-assistant/openwebui-identity-secret"
+        # How a backgrounded homelab answer reaches a phone: ntfy on
+        # notify.home, `assistant` topic, write-only user. A credential rather
+        # than a line in .env because that EnvironmentFile is inherited by
+        # every subprocess this service spawns, `claude` among them.
+        "ntfy-orchestrator-credential:/var/lib/voice-assistant/ntfy-orchestrator-credential"
       ];
       Environment = "PATH=/run/current-system/sw/bin";
       Restart = "on-failure";

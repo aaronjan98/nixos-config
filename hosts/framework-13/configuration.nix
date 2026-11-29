@@ -32,6 +32,7 @@ in {
     ../../modules/home-assistant.nix
     ../../modules/orchestrator.nix
     ../../modules/workflow-shim.nix
+    ../../modules/grocery-queue.nix
     ../../modules/speakers-suspend-off.nix
     ../../modules/wifi-reliability.nix
  ../../modules/matter-plug-healer.nix

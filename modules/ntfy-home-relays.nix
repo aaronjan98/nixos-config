@@ -26,6 +26,9 @@ let
     "jellyfin" # qwerty's jellyfin bridge: playback starts, new devices
     "snapraid" # qwerty's snapraid sync / scrub / health-monitor
     "workflows" # framework-13's workflow-shim: a workflow run that failed
+    "assistant" # the voice orchestrator: answers to backgrounded questions
+    "uptime" # sweetpea's uptime-kuma: a monitor went down or recovered
+    "seerr" # arrs-vm's jellyseerr: requests, approvals, now-available
   ];
 
   # The read-only `desktop` access token (pass: homelab/ntfy/desktop-read-token),
