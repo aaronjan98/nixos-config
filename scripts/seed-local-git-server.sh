@@ -30,7 +30,6 @@ REPOS=(
   "arr-stack ${BASE}/arr-stack.git"
   "blockchain-developer-bootcamp ${BASE}/blockchain-developer-bootcamp.git"
   "blockchain-developer-mentorship ${BASE}/blockchain-developer-mentorship.git"
-  "claude-display ${BASE}/claude-display.git"
   "clipper-video-summary-client ${BASE}/clipper-video-summary-client.git"
   "cooking ${BASE}/cooking.git"
   "crowdsale ${BASE}/crowdsale.git"
