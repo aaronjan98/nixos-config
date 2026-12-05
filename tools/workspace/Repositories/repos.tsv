@@ -13,7 +13,6 @@ lantern-dev	lantern-dev	sweetpea:/opt/lantern
 projects/arduino	arduino	ssh://git@localhost/srv/git/repos/arduino.git
 projects/canvas-accessibility-skill	canvas-accessibility-skill	ssh://git@localhost/srv/git/repos/canvas-accessibility-skill.git
 projects/context-harness	context-harness	ssh://git@localhost/srv/git/repos/context-harness.git
-projects/cooking	cooking	ssh://git@ssh.aaronjanovitch.com:2222/srv/git/repos/cooking.git
 projects/ipod-dap-sync	ipod-dap-sync	ssh://git@localhost/srv/git/repos/ipod-dap-sync.git
 projects/language-tutor	language-tutor	ssh://git@localhost/srv/git/repos/language-tutor.git
 projects/latex-whiteboard	latex-whiteboard	ssh://git@localhost/srv/git/repos/latex-whiteboard.git
