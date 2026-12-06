@@ -49,6 +49,7 @@ REPOS=(
   "gordian-corev1 ${BASE}/gordian-corev1.git"
   "infra-bootstrap ${BASE}/infra-bootstrap.git"
   "jan-token ${BASE}/jan-token.git"
+  "job_search ${BASE}/job_search.git"
   "mayflower_dao ${BASE}/mayflower_dao.git"
   "mobius-anim ${BASE}/mobius-anim.git"
   "nifty-minter-backend ${BASE}/nifty-minter-backend.git"
