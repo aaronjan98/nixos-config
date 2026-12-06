@@ -27,6 +27,7 @@ REPOS=(
   "aaronjan98 ${BASE}/aaronjan98.git"
   "amm ${BASE}/amm.git"
   "art_generator-master ${BASE}/art_generator-master.git"
+  "application_automation_puppeteer ${BASE}/application_automation_puppeteer.git"
   "arr-stack ${BASE}/arr-stack.git"
   "blockchain-developer-bootcamp ${BASE}/blockchain-developer-bootcamp.git"
   "blockchain-developer-mentorship ${BASE}/blockchain-developer-mentorship.git"
