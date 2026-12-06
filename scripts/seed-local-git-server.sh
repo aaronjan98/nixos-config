@@ -26,6 +26,7 @@ REPOS=(
   "Prob-Stats-Notes ${BASE}/Prob-Stats-Notes.git"
   "aaronjan98 ${BASE}/aaronjan98.git"
   "amm ${BASE}/amm.git"
+  "api_engineer_technical_exercise ${BASE}/api_engineer_technical_exercise.git"
   "art_generator-master ${BASE}/art_generator-master.git"
   "application_automation_puppeteer ${BASE}/application_automation_puppeteer.git"
   "arr-stack ${BASE}/arr-stack.git"
