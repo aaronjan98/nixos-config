@@ -82,6 +82,7 @@ REPOS=(
   "solidity_intensive ${BASE}/solidity_intensive.git"
   "sweetpea-nginx-config ${BASE}/sweetpea-nginx-config.git"
   "sweetpea-reverse-proxy ${BASE}/sweetpea-reverse-proxy.git"
+  "tetris ${BASE}/tetris.git"
   "tftp-netboot-config ${BASE}/tftp-netboot-config.git"
   "tmux.conf ${BASE}/tmux.conf.git"
   "trad-mus-research-paper ${BASE}/trad-mus-research-paper.git"
