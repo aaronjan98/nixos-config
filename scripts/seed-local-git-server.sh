@@ -60,6 +60,7 @@ REPOS=(
   "oreos-wireguard-config ${BASE}/oreos-wireguard-config.git"
   "password-store ${BASE}/password-store.git"
   "phase_portraits ${BASE}/phase_portraits.git"
+  "pong ${BASE}/pong.git"
   "portfolio-resume ${BASE}/portfolio-resume.git"
   "portfolio-website ${BASE}/portfolio-website.git"
   "portfolio-website-2025 ${BASE}/portfolio-website-2025.git"
