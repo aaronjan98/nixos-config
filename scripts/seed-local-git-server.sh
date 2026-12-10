@@ -53,6 +53,7 @@ REPOS=(
   "job_search ${BASE}/job_search.git"
   "mayflower_dao ${BASE}/mayflower_dao.git"
   "mobius-anim ${BASE}/mobius-anim.git"
+  "multiplayer-pong ${BASE}/multiplayer-pong.git"
   "nifty-minter-backend ${BASE}/nifty-minter-backend.git"
   "nifty-minter-frontend ${BASE}/nifty-minter-frontend.git"
   "nixos-config ${BASE}/nixos-config.git"
