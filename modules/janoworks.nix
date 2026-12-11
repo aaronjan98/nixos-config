@@ -79,6 +79,16 @@ let
     # installed to a phone's home screen.
     substituteInPlace "$share/static/site.webmanifest" \
       --replace-quiet '"WebUI"' '"Janoworks"'
+
+    # Post-condition, because the rename is the one step here that can fail
+    # SILENTLY. Everything else is loud by construction: --replace-fail aborts
+    # on a changed string, and the icon loop aborts on a missing counterpart.
+    # But if upstream stops using this exact literal, grep matches nothing,
+    # `xargs -r` runs nothing, and the build succeeds having renamed nothing —
+    # the stock branding would quietly return on an open-webui bump with no
+    # error anywhere. Assert the outcome rather than trusting the step.
+    grep -q '<title>Janoworks</title>' "$share/index.html" \
+      || { echo "rename did not take: no Janoworks title in index.html"; exit 1; }
   '';
 in
 {
@@ -93,6 +103,16 @@ in
       postPatch = (old.postPatch or "") + ''
         substituteInPlace backend/open_webui/env.py \
           --replace-fail "WEBUI_NAME += ' (Open WebUI)'" "pass"
+
+        # /manifest.json is generated, and its description is upstream's
+        # marketing sentence templated on WEBUI_NAME — so the rename alone
+        # leaves "Janoworks is an open, extensible, user-friendly interface for
+        # AI...", which is someone else's pitch wearing our name. Shows in
+        # install prompts and link unfurls.
+        substituteInPlace backend/open_webui/main.py \
+          --replace-fail \
+            "f'{app.state.WEBUI_NAME} is an open, extensible, user-friendly interface for AI that adapts to your workflow.'" \
+            "\"The household's AI assistant\""
       '';
       # Replaces nixpkgs' own --set of this variable — it is the only wrapper
       # argument the package defines — pointing the backend at the rebranded

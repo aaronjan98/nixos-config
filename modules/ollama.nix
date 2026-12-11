@@ -45,6 +45,15 @@
     port = 5050;
     environment = {
       OLLAMA_BASE_URL = "http://127.0.0.1:11434";
+
+      # No "a new version is available" toast. The version here is whatever
+      # nixpkgs pins, so the popup advertises an upgrade nobody in the house can
+      # action — it is a rebuild on this machine, not a click. It also polls
+      # api.github.com from the server on request (main.py:2560-2570).
+      #
+      # Deliberately here rather than in janoworks.nix: this is a preference
+      # about upgrade noise, and it should survive dropping the rebrand.
+      ENABLE_VERSION_UPDATE_CHECK = "false";
       # Forward the logged-in user to the orchestrator Connection as a signed
       # HS256 JWT: header X-OpenWebUI-User-Jwt, iss=open-webui, sub=user id,
       # 300s TTL — the shape orchestrator/identity.py verifies. If the secret
