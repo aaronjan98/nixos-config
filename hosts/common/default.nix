@@ -28,6 +28,9 @@
     ../../modules/obsidian-ipc.nix
     ../../modules/rstudio-project.nix
     ../../modules/ollama.nix
+    # Renames the Open WebUI that ollama.nix declares. Kept separate so it can
+    # be dropped on its own — see the licence note at the top of the file.
+    ../../modules/janoworks.nix
     ../../modules/claude-code.nix
     ../../modules/openai-codex.nix
     ../../modules/opencode.nix
