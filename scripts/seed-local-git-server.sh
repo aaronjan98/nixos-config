@@ -30,6 +30,7 @@ REPOS=(
   "art_generator-master ${BASE}/art_generator-master.git"
   "application_automation_puppeteer ${BASE}/application_automation_puppeteer.git"
   "arr-stack ${BASE}/arr-stack.git"
+  "bitbroker_labs_technical_challenge ${BASE}/bitbroker_labs_technical_challenge.git"
   "blockchain-developer-bootcamp ${BASE}/blockchain-developer-bootcamp.git"
   "blockchain-developer-mentorship ${BASE}/blockchain-developer-mentorship.git"
   "clipper-video-summary-client ${BASE}/clipper-video-summary-client.git"
