@@ -95,7 +95,16 @@ in {
     # ntfy-orchestrator-credential is the same shape for the orchestrator's own
     # `assistant` topic (pass: homelab/ntfy/orchestrator), which is how a
     # backgrounded homelab answer gets to a phone.
-    for secret in nextcloud-dj-app-password nextcloud-aj-app-password nextcloud-mj-app-password seerr-api-key lidarr-api-key bindery-api-key vizio-kodi-password firestick-kodi-password jellyfin-credential ntfy-workflow-credential ntfy-orchestrator-credential; do
+    #
+    # apollo-iptv-password is the IPTV subscription behind Jellyfin's Live TV,
+    # for the `vizio-tv` workflow. Password only — the username (dendenjan) and
+    # the URL shapes are not secret and live in the workflow, so this file holds
+    # exactly the one thing that is:
+    #   pass show homelab/apollo.tv/dendenjan \
+    #     | sudo tee /var/lib/voice-assistant/apollo-iptv-password >/dev/null
+    # Empty placeholder costs only the Live TV lookups; everything else in that
+    # workflow still works.
+    for secret in nextcloud-dj-app-password nextcloud-aj-app-password nextcloud-mj-app-password seerr-api-key lidarr-api-key bindery-api-key vizio-kodi-password firestick-kodi-password jellyfin-credential apollo-iptv-password ntfy-workflow-credential ntfy-orchestrator-credential; do
       path="$credential_dir/$secret"
       if [ ! -e "$path" ]; then
         (umask 077; : > "$path")
