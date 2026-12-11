@@ -1,0 +1,29 @@
+/* Styling for what loader.js inserts. Open WebUI loads this file from /static
+   on every page and ships it empty, so it is an injection point rather than a
+   patch — see the header of loader.js.
+
+   Scoped entirely to [data-janoworks-desc], our own attribute. Nothing here
+   touches an upstream selector, so an Open WebUI restyle cannot collide with
+   it: the worst case is that our one element looks slightly out of place. */
+
+[data-janoworks-desc] {
+  /* Breathing room under the title, and a little above the input. */
+  margin: 0.5rem auto 0.125rem;
+  padding: 0 1.25rem;
+
+  /* Narrower than the greeting so a long description wraps to two or three
+     short centred lines instead of one wide one. `balance` keeps those lines
+     even rather than leaving a single orphaned word on the last row. */
+  max-width: 46ch;
+  text-align: center;
+  text-wrap: balance;
+
+  /* Secondary to the workflow name: this is the explanation, not the heading. */
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgb(120 113 108);
+}
+
+html.dark [data-janoworks-desc] {
+  color: rgb(168 162 158);
+}
