@@ -42,6 +42,7 @@ REPOS=(
   "dnsmasq-config ${BASE}/dnsmasq-config.git"
   "dotfiles ${BASE}/dotfiles.git"
   "ds_home ${BASE}/ds_home.git"
+  "ecards ${BASE}/ecards.git"
   "egt-graph-cooperation ${BASE}/egt-graph-cooperation.git"
   "eth-todo ${BASE}/eth-todo.git"
   "fi_token ${BASE}/fi_token.git"
