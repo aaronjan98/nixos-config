@@ -67,6 +67,10 @@ in {
         "vizio-kodi-password:/var/lib/voice-assistant/vizio-kodi-password"
         "firestick-kodi-password:/var/lib/voice-assistant/firestick-kodi-password"
         "jellyfin-credential:/var/lib/voice-assistant/jellyfin-credential"
+        # The IPTV subscription Jellyfin's Live TV and DVR actually run on, for
+        # `vizio-tv`. Password only; the username and URL shapes are not secret
+        # and live in that WORKFLOW.md.
+        "apollo-iptv-password:/var/lib/voice-assistant/apollo-iptv-password"
         # The shim's own, not a workflow's: how a failed run announces itself
         # on notify.home (`workflows` topic, write-only user). main.py keeps it
         # in NEVER_DELEGATED beside the identity secret — a run that could

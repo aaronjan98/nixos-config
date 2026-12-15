@@ -31,6 +31,9 @@
     # Renames the Open WebUI that ollama.nix declares. Kept separate so it can
     # be dropped on its own — see the licence note at the top of the file.
     ../../modules/janoworks.nix
+    # Trusts http://ai.home as a secure origin so Chrome will hand it the
+    # microphone — see the note in the file.
+    ../../modules/chrome-policies.nix
     ../../modules/claude-code.nix
     ../../modules/openai-codex.nix
     ../../modules/opencode.nix
