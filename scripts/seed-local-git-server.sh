@@ -20,7 +20,10 @@ SSH_OPTS=(
   -o "UserKnownHostsFile=${KNOWN_HOSTS_FILE}"
 )
 
-BASE="ssh://git@ssh.aaronjanovitch.com:2222/srv/git/repos"
+# sweetpea.home resolves over Tailscale/LAN. The public ssh.aaronjanovitch.com:2222
+# port-forward broke (2026-12-12) — switched to the Tailscale path, which also
+# avoids depending on an external port-forward at all.
+BASE="ssh://git@sweetpea.home/srv/git/repos"
 REPOS=(
   "Math-450A-Class-Notes ${BASE}/Math-450A-Class-Notes.git"
   "Prob-Stats-Notes ${BASE}/Prob-Stats-Notes.git"
