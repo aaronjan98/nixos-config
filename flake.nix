@@ -7,6 +7,10 @@
     # Pinned separately from nixpkgs-unstable so bumping vesktop doesn't drag
     # zotero's bundled firefox-esr forward onto an EOL/insecure build.
     nixpkgs-vesktop.url = "github:NixOS/nixpkgs/5d2b81a7a3be3e2f832879028e4d60abbf58e9a0";
+    # Pinned separately (not tracking nixpkgs-unstable) so updating HA for a
+    # CVE never drags ctranslate2/zotero/etc. forward onto whatever happens
+    # to be broken in unstable that week.
+    nixpkgs-home-assistant.url = "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -20,7 +24,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs-vesktop, sops-nix, nix-tools, nix-flatpak, nixos-hardware, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixpkgs-vesktop, nixpkgs-home-assistant, sops-nix, nix-tools, nix-flatpak, nixos-hardware, ... }:
     let
       system = "x86_64-linux";
 
@@ -59,6 +63,8 @@
 
       pkgsVesktop = import nixpkgs-vesktop { inherit system; };
 
+      pkgsHomeAssistant = import nixpkgs-home-assistant { inherit system; };
+
       myOverlay = (final: prev:
         (localOverlay final prev) // {
           open-webui = pkgsUnstable.open-webui;
@@ -76,6 +82,10 @@
           # current web client (blank white UI on launch); pin to a separate,
           # more recent nixpkgs rev for just this package - see nixpkgs-vesktop above.
           vesktop = pkgsVesktop.vesktop;
+          # Stable's home-assistant (2025.11.3) predates the orjson CVE fix
+          # shipped in upstream 2026.12.2; pull HA from its own pinned rev
+          # (see nixpkgs-home-assistant above) rather than nixpkgs-unstable.
+          home-assistant = pkgsHomeAssistant.home-assistant;
         });
     in
     {
